@@ -1,0 +1,59 @@
+package qc.ca.st.escalade.Markers
+
+import qc.ca.st.escalade.R
+
+
+sealed interface ParkElement{
+    val parentId: Int
+}
+sealed interface Markerable{
+    val latitude: Double
+    val longitude: Double
+    val name: String
+    val icon: Int
+}
+
+data class ParkMarker(
+    val id: Int,
+    override val name: String,
+    override val latitude: Double,
+    override val longitude: Double,
+    override val icon: Int = R.drawable.park_icon,
+): Markerable
+
+data class SectionMarker(
+    val id: Int,
+    override val parentId: Int,
+    override val name: String,
+    override val latitude: Double,
+    override val longitude: Double,
+    override val icon: Int = R.drawable.mountain_range_icon,
+): ParkElement, Markerable
+
+//Une roche complete
+data class BoulderMarker(
+    val id: Int,
+    override val parentId: Int = -1,
+    override val name: String,
+    override val latitude: Double,
+    override val longitude: Double,
+    override val icon: Int = R.drawable.boulder_icon,
+): ParkElement, Markerable
+
+enum class WallType(val routeClimgbingIcon: Int) {
+    Bouldering(R.drawable.bouldering_icon),
+    Top_rope(R.drawable.rope_climbing_icon),
+    Lead(R.drawable.rope_climbing_icon),
+    Traditional(R.drawable.traditional_climbing_icon),
+}
+//Un mur
+data class ClimbingRouteMarker(
+    val id: Int,
+    override val parentId: Int = -1,
+    override val name: String,
+    override val latitude: Double,
+    override val longitude: Double,
+    val grade: String,
+    val wallType: WallType,
+    override val icon: Int = wallType.routeClimgbingIcon,
+): ParkElement, Markerable
