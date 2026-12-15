@@ -50,14 +50,14 @@ class ClimbingViewModel: ViewModel() {
     }
 
     fun loadParks(){
-        parks.value = listOf(ParkMarker(1, "Val David", 46.0302, -74.1799))
+        parks.value = listOf(ParkMarker(1, "Val David", 46.0302, -74.1799, description = "desc val Da"))
     }
 
     fun loadParkElement(){
         selectedParkElements.value = listOf(
-            SectionMarker(1, 1, "Les Dames", 46.028464, -74.196088),
-            SectionMarker(2, 1, "Les hommes", 46.027353, -74.194168),
-            ClimbingRouteMarker(1, 1, "Brutus", 46.028922, -74.196328, "v7", WallType.Bouldering)
+            SectionMarker(1, 1, "Les Dames", 46.028464, -74.196088, description = "desc dames"),
+            SectionMarker(2, 1, "Les hommes", 46.027353, -74.194168, description = "desc hommes"),
+            ClimbingRouteMarker(1, 1, "Brutus", 46.028922, -74.196328, "v7", WallType.Bouldering, description = "desc mur brutus")
         )
     }
 }
