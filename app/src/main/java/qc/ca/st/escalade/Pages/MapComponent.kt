@@ -40,7 +40,6 @@ fun ShowMarker(mapView: MapView, context: Context, markers: List<Markerable>, on
             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
             icon = ContextCompat.getDrawable(context, it.icon)
             setOnMarkerClickListener { marker, view ->
-                Log.i("APP", "${it}")
                 onMarkerSelected(it)
                 true
             }
@@ -62,6 +61,7 @@ fun OpenStreetMap(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var showInfo by remember { mutableStateOf(false) }
+    var localSelectedMarker by remember { mutableStateOf<Markerable?>(null) }
 
     LaunchedEffect(Unit) {
         val prefs = context.getSharedPreferences("ca.qc.st.escalade", Context.MODE_PRIVATE)
@@ -79,11 +79,13 @@ fun OpenStreetMap(
 
     LaunchedEffect(climbingViewModel.selectedMarker) {
         val marker = climbingViewModel.selectedMarker
+        Log.i("APP", "marker: ${marker}")
 
         if (marker == null) {
             climbingViewModel.loadParks()
             ShowMarker(mapView, context, climbingViewModel.parks.value, onMarkerSelected = {
-                if (it is ParkMarker)climbingViewModel.selectedMarker = it
+                //if (it is ParkMarker)climbingViewModel.selectedMarker = it
+                localSelectedMarker = it
                 showInfo = true
             })
         }
@@ -92,7 +94,8 @@ fun OpenStreetMap(
             ShowMarker(mapView, context,
                 climbingViewModel.getParkElement(FilterMode.Section) as List<Markerable>,
                 onMarkerSelected = {
-                    if (it is ParkElement)climbingViewModel.selectedMarker = it
+                    //if (it is ParkElement)climbingViewModel.selectedMarker = it
+                    localSelectedMarker = it
                     showInfo = true
                 }
             )
@@ -101,7 +104,8 @@ fun OpenStreetMap(
             ShowMarker(mapView, context,
                 climbingViewModel.getParkElement(FilterMode.Boulder) as List<Markerable>,
                 onMarkerSelected = {
-                    if (it is ParkElement)climbingViewModel.selectedMarker = it
+                    //if (it is ParkElement)climbingViewModel.selectedMarker = it
+                    localSelectedMarker = it
                     showInfo = true
                 }
             )
@@ -110,7 +114,8 @@ fun OpenStreetMap(
             ShowMarker(mapView, context,
                 climbingViewModel.getParkElement(FilterMode.Climbing_route) as List<Markerable>,
                 onMarkerSelected = {
-                    if (it is ParkElement)climbingViewModel.selectedMarker = it
+                    //if (it is ParkElement)climbingViewModel.selectedMarker = it
+                    localSelectedMarker = it
                     showInfo = true
                 }
             )
@@ -136,6 +141,15 @@ fun OpenStreetMap(
         factory = { mapView }
     )
 
-    InfoSheet(showInfo,climbingViewModel.selectedMarker, onShowSheetChanged = {showInfo = it})
+    InfoSheet(
+        showInfo,
+        localSelectedMarker,
+        onShowSheetChanged = {showInfo = it},
+        onSelect = {
+            Log.i("APP_TEST", "local: ${localSelectedMarker}")
+            climbingViewModel.selectedMarker = localSelectedMarker
+            localSelectedMarker = null
+        }
+    )
 
 }
