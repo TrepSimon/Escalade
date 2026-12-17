@@ -56,8 +56,8 @@ fun OpenStreetMap(
     latitude: Double = 46.0302,
     longitude: Double = -74.1799,
     zoomLevel: Double = 15.0,
+    climbingViewModel: ClimbingViewModel,
 ) {
-    val climbingViewModel: ClimbingViewModel = viewModel()
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var showInfo by remember { mutableStateOf(false) }

@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import qc.ca.st.escalade.Markers.BoulderMarker
 import qc.ca.st.escalade.Markers.ClimbingRouteMarker
 import qc.ca.st.escalade.Markers.Markerable
 import qc.ca.st.escalade.Markers.ParkElement
@@ -22,7 +23,7 @@ enum class FilterMode{
 }
 
 class ClimbingViewModel: ViewModel() {
-    val parks = MutableStateFlow<List<ParkMarker>>(emptyList())
+    var parks = MutableStateFlow<List<ParkMarker>>(emptyList())
     private val selectedParkElements = MutableStateFlow<List<ParkElement>>(emptyList())
     var selectedMarker by mutableStateOf<Markerable?>(null)
 
@@ -50,14 +51,19 @@ class ClimbingViewModel: ViewModel() {
     }
 
     fun loadParks(){
-        parks.value = listOf(ParkMarker(1, "Val David", 46.0302, -74.1799, description = "desc val Da"))
+        parks.value = listOf(ParkMarker(1, "Val-David", 46.0302, -74.1799, description = "desc val Da"))
     }
 
     fun loadParkElement(){
         selectedParkElements.value = listOf(
-            SectionMarker(1, 1, "Les Dames", 46.028464, -74.196088, description = "desc dames"),
-            SectionMarker(2, 1, "Les hommes", 46.027353, -74.194168, description = "desc hommes"),
-            ClimbingRouteMarker(1, 1, "Brutus", 46.028922, -74.196328, "v7", WallType.Bouldering, description = "desc mur brutus")
+            SectionMarker(1, 1, "Les Dames", parkName = "Val-David", 46.028464, -74.196088, description = "desc dames"),
+            SectionMarker(2, 1, "Les hommes",parkName = "Val-David", 46.027353, -74.194168, description = "desc hommes"),
+            ClimbingRouteMarker(1, 1, "Brutus",parkName = "Val-David", SectionName = "Les Dames", BoulderName = "Élizabeth", 46.028922, -74.196328, "v7", WallType.Bouldering, description = "desc mur brutus")
         )
+    }
+
+    fun saveElement(element: Any){
+        if( element is ParkMarker)parks.value = parks.value + element
+        else if (element is ParkElement)selectedParkElements.value = selectedParkElements.value + element
     }
 }

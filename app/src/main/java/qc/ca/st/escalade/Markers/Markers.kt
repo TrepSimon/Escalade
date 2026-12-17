@@ -15,7 +15,7 @@ sealed interface Markerable{
 }
 
 data class ParkMarker(
-    val id: Int,
+    val id: Int = 0,
     override val name: String,
     override val latitude: Double,
     override val longitude: Double,
@@ -24,9 +24,10 @@ data class ParkMarker(
 ): Markerable
 
 data class SectionMarker(
-    val id: Int,
+    val id: Int = 0,
     override val parentId: Int,
     override val name: String,
+    val parkName: String = "",
     override val latitude: Double,
     override val longitude: Double,
     override val icon: Int = R.drawable.mountain_range_icon,
@@ -35,9 +36,11 @@ data class SectionMarker(
 
 //Une roche complete
 data class BoulderMarker(
-    val id: Int,
+    val id: Int = 0,
     override val parentId: Int = -1,
     override val name: String,
+    val parkName: String = "",
+    val sectionName: String = "",
     override val latitude: Double,
     override val longitude: Double,
     override val icon: Int = R.drawable.boulder_icon,
@@ -52,9 +55,12 @@ enum class WallType(val routeClimgbingIcon: Int) {
 }
 //Un mur
 data class ClimbingRouteMarker(
-    val id: Int,
+    val id: Int = 0,
     override val parentId: Int = -1,
     override val name: String,
+    val parkName: String = "",
+    val SectionName: String = "",
+    val BoulderName: String,
     override val latitude: Double,
     override val longitude: Double,
     val grade: String,

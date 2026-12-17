@@ -1,4 +1,10 @@
 <resources>
     <string name="app_name">Escalade</string>
     <string name="select">Select</string>
+    <string name="add_marker_title">Add a </string>
+    <string name="name_label">Park name</string>
+    <string name="latitude_label">Latitude</string>
+    <string name="longitude_label">Longitude</string>
+    <string name="description_label">Description</string>
+    <string name="save_button">Save</string>
 </resources>
